@@ -65,7 +65,7 @@ vim-plug 对 `~/` 开头的路径按本地插件处理，无需从 GitHub 克隆
 | `g:kanagawa_italic_comments` | `1` | 注释是否斜体 |
 | `g:kanagawa_transparent` | `0` | `Normal` 背景透明 |
 | `g:kanagawa_lineNr_bg` | `0` | `LineNr` 是否使用 `#2A2A37` 背景 |
-| `g:kanagawa_sign_column` | `1` | `SignColumn` 是否使用 `#2A2A37` 背景 |
+| `g:kanagawa_sign_column` | `0` | `SignColumn` 是否使用 `#2A2A37` 背景（默认透明，设为 `1` 启用整列背景） |
 | `g:kanagawa_invert_signs` | `0` | sign 是否反色 |
 | `g:kanagawa_terminal_colors` | `1` | Neovim 内置终端使用 WT 16 色 |
 | `g:kanagawa_indent_line` | `1` | 设置 indentLine 默认颜色（不覆盖用户已设置的值） |
