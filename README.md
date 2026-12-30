@@ -2,6 +2,8 @@
 
 一个基于 Windows Terminal **Kanagawa** 色板设计的 Vim 配色方案，不依赖第三方 colorscheme 插件。
 
+![preview](assets/preview.png)
+
 - 真彩色（`termguicolors`）+ 256 色 cterm 兜底
 - 配色与 WT 的 Kanagawa scheme 一一对应
 - `vim-airline` 主题自动匹配，采用动态取色（参考 gruvbox）
@@ -15,7 +17,7 @@
 ### vim-plug
 
 ```vim
-Plug '<your-github-user>/vim-kanagawa'
+Plug 'bianle/vim-kanagawa'
 ```
 
 保存后执行：
@@ -99,6 +101,7 @@ colorscheme kanagawa
 
 ```
 vim-kanagawa/
+├── assets/preview.png
 ├── colors/kanagawa.vim
 ├── autoload/airline/themes/kanagawa.vim
 ├── doc/kanagawa.txt
