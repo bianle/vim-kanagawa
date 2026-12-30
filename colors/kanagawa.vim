@@ -128,6 +128,8 @@ call s:hl('KanagawaCyanBold',     'cyan',          'NONE', 'bold')
 call s:hl('KanagawaBrightCyan',   'bright_cyan',   'NONE')
 call s:hl('KanagawaBrightCyanBold','bright_cyan',  'NONE', 'bold')
 call s:hl('KanagawaBrightWhite',  'bright_white',  'NONE')
+call s:hl('KanagawaBlack',        'bg',           'NONE')
+call s:hl('KanagawaBrightBlack',  'bg_alt',       'NONE')
 
 " Sign 语义组（供 gitgutter / coc / ALE 等链接）
 call s:hl('KanagawaRedSign',      'red',           s:sign_bg, s:sign_attr)
@@ -153,9 +155,13 @@ call s:hl('CursorIM',     'bg', 'fg')
 call s:hl('CursorLine',   'NONE', 'bg_alt')
 call s:hl('CursorColumn', 'NONE', 'bg_alt')
 call s:hl('LineNr',       'blue', s:line_nr_bg)
+call s:hl('LineNrAbove',  'blue', s:line_nr_bg)
+call s:hl('LineNrBelow',  'blue', s:line_nr_bg)
 call s:hl('CursorLineNr', 'yellow', 'bg_alt', 'bold')
 call s:hl('SignColumn',   'cyan', s:sign_bg)
+call s:hl('CursorLineSign', 'cyan', s:sign_bg)
 call s:hl('FoldColumn',   'blue', 'bg_alt')
+call s:hl('CursorLineFold', 'blue', 'bg_alt')
 call s:hl('Folded',       'cyan', 'bg_alt')
 call s:hl('ColorColumn',  'NONE', 'bg_alt')
 call s:hl('WinSeparator', 'blue', 'NONE')
@@ -172,16 +178,45 @@ call s:hl('MatchParen', 'yellow', 'bg_alt', 'bold')
 " ── 弹出菜单 / 标签栏 ──────────────────────────────────────────────────────
 call s:hl('Pmenu',       'fg', 'bg_alt')
 call s:hl('PmenuSel',    'bg', 'bright_blue', 'bold')
+call s:hl('PmenuKind',   'cyan', 'bg_alt')
+call s:hl('PmenuKindSel','bg', 'bright_blue')
+call s:hl('PmenuExtra',  'blue', 'bg_alt')
+call s:hl('PmenuExtraSel','bg', 'bright_blue')
+call s:hl('PmenuMatch',  'yellow', 'NONE', 'bold')
+call s:hl('PmenuMatchSel','bg', 'bright_yellow', 'bold')
+call s:hl('PmenuBorder', 'blue', 'bg_alt')
+call s:hl('PmenuShadow', 'NONE', 'bg')
 call s:hl('PmenuSbar',   'NONE', 'bg_alt')
 call s:hl('PmenuThumb',  'NONE', 'blue')
 call s:hl('WildMenu',    'bg', 'bright_blue', 'bold')
 call s:hl('TabLine',     'cyan', 'bg')
 call s:hl('TabLineFill', 'NONE', 'bg')
 call s:hl('TabLineSel',  'fg', 'bg_alt', 'bold')
+call s:hl('TabPanel',     'cyan', 'bg')
+call s:hl('TabPanelFill', 'NONE', 'bg')
+call s:hl('TabPanelSel',  'fg', 'bg_alt', 'bold')
+
+" ── 浮动窗口 / 消息区 ──────────────────────────────────────────────────────
+call s:hl('NormalFloat',  'fg', 'bg_alt')
+call s:hl('FloatBorder',  'blue', 'bg_alt')
+call s:hl('FloatTitle',   'yellow', 'bg_alt', 'bold')
+call s:hl('FloatFooter',  'cyan', 'bg_alt', 'italic')
+hi! link MessageWindow NormalFloat
+call s:hl('MsgArea',      'fg', s:normal_bg)
+call s:hl('MsgSeparator', 'blue', 'bg')
+call s:hl('QuickFixLine', 'NONE', 'bg_alt', 'bold')
+call s:hl('ComplMatchIns','fg', 'NONE', 'bold')
+call s:hl('PreInsert',    'NONE', 'bg_alt')
 
 " ── 状态栏 / 信息 ──────────────────────────────────────────────────────────
 call s:hl('StatusLine',   'fg', 'bg_alt')
 call s:hl('StatusLineNC', 'blue', 'bg_alt')
+hi! link StatusLineTerm   StatusLine
+hi! link StatusLineTermNC StatusLineNC
+call s:hl('WinBar',       'fg', 'bg_alt', 'bold')
+call s:hl('WinBarNC',     'blue', 'bg_alt')
+hi! link TitleBar         StatusLine
+hi! link TitleBarNC       StatusLineNC
 call s:hl('ModeMsg',      'yellow', 'NONE', 'bold')
 call s:hl('MoreMsg',      'bright_green', 'NONE')
 call s:hl('Question',     'bright_green', 'NONE')
@@ -196,9 +231,13 @@ call s:hl('DiffAdd',    'bright_green', 'bg_alt')
 call s:hl('DiffChange', 'bright_blue', 'bg_alt')
 call s:hl('DiffDelete', 'bright_red', 'bg_alt')
 call s:hl('DiffText',   'bg', 'yellow', 'bold')
+hi! link DiffTextAdd DiffText
 call s:hl('Added',      'bright_green', 'NONE')
 call s:hl('Changed',    'bright_blue', 'NONE')
 call s:hl('Removed',    'bright_red', 'NONE')
+hi! link Terminal       Normal
+hi! link TermCursor     Cursor
+call s:hl('TermCursorNC', 'fg', 'blue')
 
 " ── 语法 ───────────────────────────────────────────────────────────────────
 call s:hl('Comment', 'blue', 'NONE', s:comment_attr)
@@ -244,10 +283,21 @@ call s:hl('SpellRare',  'NONE', 'NONE', 'undercurl', 'bright_purple')
 
 " ── 插件 ───────────────────────────────────────────────────────────────────
 " gitgutter / signify
+if !exists('g:gitgutter_override_sign_column_highlight')
+  let g:gitgutter_override_sign_column_highlight = 0
+endif
 hi! link GitGutterAdd          KanagawaGreenSign
 hi! link GitGutterChange       KanagawaBlueSign
 hi! link GitGutterDelete       KanagawaRedSign
 hi! link GitGutterChangeDelete KanagawaPinkSign
+hi! link GitGutterAddLine      DiffAdd
+hi! link GitGutterChangeLine   DiffChange
+hi! link GitGutterDeleteLine   DiffDelete
+hi! link GitGutterChangeDeleteLine DiffChange
+hi! link GitGutterAddLineNr    KanagawaGreenSign
+hi! link GitGutterChangeLineNr KanagawaBlueSign
+hi! link GitGutterDeleteLineNr KanagawaRedSign
+hi! link GitGutterChangeDeleteLineNr KanagawaPinkSign
 hi! link SignifySignAdd        KanagawaGreenSign
 hi! link SignifySignChange     KanagawaBlueSign
 hi! link SignifySignDelete     KanagawaRedSign
@@ -256,6 +306,36 @@ hi! link SignifySignDelete     KanagawaRedSign
 hi! link gitcommitSelectedFile   KanagawaBrightGreen
 hi! link gitcommitDiscardedFile  KanagawaBrightRed
 hi! link gitcommitUntrackedFile  KanagawaBrightYellow
+
+" fugitive
+hi! link fugitiveHeader       KanagawaBrightBlue
+hi! link fugitiveHelpHeader   fugitiveHeader
+hi! link fugitiveHelpTag      KanagawaCyan
+hi! link fugitiveHeading      KanagawaPurpleBold
+hi! link fugitiveUntrackedHeading KanagawaBrightYellowBold
+hi! link fugitiveUnstagedHeading  KanagawaCyanBold
+hi! link fugitiveStagedHeading    KanagawaBrightGreenBold
+hi! link fugitiveModifier     KanagawaBrightYellow
+hi! link fugitiveUntrackedModifier KanagawaBrightYellow
+hi! link fugitiveUnstagedModifier  KanagawaCyan
+hi! link fugitiveStagedModifier    KanagawaBrightGreen
+hi! link fugitiveInstruction  KanagawaBrightCyan
+hi! link fugitiveStop         KanagawaBrightBlue
+hi! link fugitiveHash         KanagawaBrightYellow
+hi! link fugitiveSymbolicRef  KanagawaBrightBlue
+hi! link fugitiveCount        KanagawaBrightPurple
+hi! link FugitiveblameBoundary KanagawaBlue
+hi! link FugitiveblameBoundaryIgnore KanagawaBlue
+hi! link FugitiveblameDelimiter KanagawaBlue
+hi! link FugitiveblameHash    KanagawaBrightYellow
+hi! link FugitiveblameLineNumber KanagawaBlue
+hi! link FugitiveblameNotCommittedYet KanagawaBrightRed
+hi! link FugitiveblameOriginalFile KanagawaCyan
+hi! link FugitiveblameOriginalLineNumber KanagawaBlue
+hi! link FugitiveblameScoreDebug KanagawaBlue
+hi! link FugitiveblameShort   KanagawaBrightYellow
+hi! link FugitiveblameTime    KanagawaCyan
+hi! link FugitiveblameUncommitted KanagawaBrightRed
 
 " coc.nvim
 hi! link CocErrorSign     KanagawaRedSign
@@ -313,6 +393,9 @@ hi! link StartifySection KanagawaYellow
 hi! link StartifySpecial KanagawaCyan
 hi! link StartifyHeader  KanagawaBrightYellow
 hi! link StartifyFooter  KanagawaCyan
+hi! link StartifySelect  KanagawaBrightBlueBold
+hi! link StartifyVar     KanagawaBrightPurple
+hi! link StartifyEndOfBuffer KanagawaBlue
 
 " netrw
 hi! link netrwDir      KanagawaCyan
@@ -368,6 +451,100 @@ hi! link markdownLinkText         KanagawaBrightBlue
 hi! link markdownUrl              KanagawaCyan
 hi! link markdownCode             KanagawaBrightGreen
 hi! link markdownCodeBlock        KanagawaBrightGreen
+hi! link htmlH1             KanagawaBrightBlueBold
+hi! link htmlH2             KanagawaCyanBold
+hi! link htmlH3             KanagawaBrightGreenBold
+hi! link htmlH4             KanagawaBrightYellowBold
+hi! link htmlH5             KanagawaBrightPurpleBold
+hi! link htmlH6             KanagawaPurpleBold
+hi! link mkdHeading        KanagawaBrightRed
+hi! link mkdBlockquote     KanagawaBlue
+hi! link mkdListItem       KanagawaBrightYellow
+hi! link mkdRule           KanagawaBlue
+hi! link mkdLink           KanagawaBrightBlue
+hi! link mkdURL            KanagawaCyan
+hi! link mkdCode           KanagawaBrightGreen
+hi! link mkdDelimiter      KanagawaCyan
+
+" ── 语言特定补充 ────────────────────────────────────────────────────────────
+" python
+hi! link pythonBoolean      Boolean
+hi! link pythonBuiltin      KanagawaCyan
+hi! link pythonBuiltinFunc  KanagawaBrightBlue
+hi! link pythonBuiltinObj   KanagawaBrightCyan
+hi! link pythonConditional  KanagawaPurpleBold
+hi! link pythonDecorator    KanagawaYellow
+hi! link pythonDot          KanagawaCyan
+hi! link pythonDottedName   KanagawaBrightCyan
+hi! link pythonException    KanagawaBrightRed
+hi! link pythonExceptions   KanagawaPurple
+hi! link pythonFunction     KanagawaBrightBlue
+hi! link pythonImport       KanagawaPurpleBold
+hi! link pythonInclude      KanagawaPurpleBold
+hi! link pythonOperator     KanagawaBrightYellow
+hi! link pythonRepeat       KanagawaPurpleBold
+hi! link pythonRun          KanagawaPurpleBold
+
+" go
+hi! link goBuiltins        KanagawaCyan
+hi! link goConstants        KanagawaBrightYellow
+hi! link goDeclType         KanagawaBrightCyan
+hi! link goDeclaration      KanagawaPurpleBold
+hi! link goDirective        KanagawaPurpleBold
+
+" lua
+hi! link luaFunction        KanagawaBrightBlue
+hi! link luaIn              KanagawaPurpleBold
+hi! link luaTable           KanagawaCyan
+
+" json
+hi! link jsonBraces         Delimiter
+hi! link jsonKeyword        KanagawaBrightYellow
+hi! link jsonQuote          KanagawaCyan
+hi! link jsonString         KanagawaBrightGreen
+
+" javascript / typescript
+hi! link javaScriptBraces   Delimiter
+hi! link javaScriptFunction KanagawaBrightBlue
+hi! link javaScriptIdentifier KanagawaBrightYellow
+hi! link javaScriptMember   KanagawaBrightYellow
+hi! link javaScriptNull     KanagawaBrightPurple
+hi! link javaScriptNumber   KanagawaBrightPurple
+hi! link javaScriptParens   Delimiter
+hi! link javaScriptOperator KanagawaBrightYellow
+hi! link javaScriptArrowFunc KanagawaBrightBlue
+hi! link javaScriptClassKeyword KanagawaPurpleBold
+hi! link javaScriptClassExtends KanagawaPurpleBold
+hi! link javaScriptImport   KanagawaPurpleBold
+hi! link javaScriptExport   KanagawaPurpleBold
+hi! link javaScriptTemplateSB KanagawaCyan
+hi! link jsFunction         KanagawaBrightBlue
+hi! link jsFuncParens       Delimiter
+hi! link jsNull             KanagawaBrightPurple
+hi! link jsUndefined        KanagawaBrightPurple
+hi! link jsClassKeyword     KanagawaPurpleBold
+hi! link jsExtendsKeyword   KanagawaPurpleBold
+hi! link jsTemplateBraces   KanagawaCyan
+hi! link typeScriptFuncKeyword KanagawaPurpleBold
+hi! link typeScriptIdentifier  KanagawaBrightYellow
+hi! link typeScriptLogicSymbols KanagawaBrightYellow
+hi! link typeScriptNull     KanagawaBrightPurple
+hi! link typeScriptOpSymbols KanagawaBrightYellow
+hi! link typeScriptParens   Delimiter
+hi! link typeScriptBraces   Delimiter
+hi! link typeScriptReserved KanagawaPurpleBold
+
+" css
+hi! link cssBraces          Delimiter
+hi! link cssClassName       KanagawaBrightYellow
+hi! link cssColor           KanagawaBrightPurple
+hi! link cssColorProp       KanagawaCyan
+hi! link cssFunctionName    KanagawaBrightBlue
+hi! link cssIdentifier      KanagawaBrightYellow
+hi! link cssImportant       KanagawaBrightRedBold
+hi! link cssSelectorOp      KanagawaBrightYellow
+hi! link cssSelectorOp2     KanagawaBrightYellow
+hi! link cssTextProp        KanagawaCyan
 
 " ── IndentLine 默认值 ───────────────────────────────────────────────────────
 if g:kanagawa_indent_line

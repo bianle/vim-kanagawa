@@ -6,7 +6,8 @@
 - 配色与 WT 的 Kanagawa scheme 一一对应
 - `vim-airline` 主题自动匹配，采用动态取色（参考 gruvbox）
 - 可选开关：斜体、粗体、透明背景、行号背景、sign 列等
-- 常见插件/文件类型支持：gitgutter、coc.nvim、ALE、fern、fzf、vim-sneak、vim-startify、vim-markdown、diff、html、xml 等
+- 现代 Vim UI 支持：浮动窗口、消息区、Pmenu 扩展、TabPanel、WinBar 等
+- 常见插件/文件类型支持：gitgutter、vim-fugitive、coc.nvim、ALE、fern、fzf、vim-sneak、vim-startify、vim-markdown、diff、html、xml；以及 Python / Go / Lua / JSON / JavaScript / TypeScript / CSS 常用语法组
 
 ## 安装
 
