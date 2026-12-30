@@ -1,0 +1,400 @@
+" ============================================================================
+" Kanagawa for Vim
+" 基于 Windows Terminal Kanagawa 16 色板，无第三方依赖。
+"
+" Palette (WT scheme):
+"   black       #1F1F28    brightBlack  #2A2A37
+"   red         #E82424    brightRed    #FF5D62
+"   green       #76946A    brightGreen  #98BB6C
+"   yellow      #FF9E3B    brightYellow #E6C384
+"   blue        #658594    brightBlue   #7FB4CA
+"   purple      #957FB8    brightPurple #D27E99
+"   cyan        #9CABCA    brightCyan   #A3D4D5
+"   white       #DCD7BA    brightWhite  #DCD7BA
+"   background  #1F1F28    foreground   #DCD7BA
+"   selection   #2A2A37    cursor       #DCD7BA
+" ============================================================================
+if exists('syntax_on')
+  syntax reset
+endif
+
+set background=dark
+hi clear
+let g:colors_name = 'kanagawa'
+
+" ── 选项 ───────────────────────────────────────────────────────────────────
+let g:kanagawa_bold = get(g:, 'kanagawa_bold', 1)
+let g:kanagawa_italic = get(g:, 'kanagawa_italic', 1)
+let g:kanagawa_underline = get(g:, 'kanagawa_underline', 1)
+let g:kanagawa_undercurl = get(g:, 'kanagawa_undercurl', 1)
+let g:kanagawa_italic_comments = get(g:, 'kanagawa_italic_comments', 1)
+let g:kanagawa_transparent = get(g:, 'kanagawa_transparent', 0)
+let g:kanagawa_lineNr_bg = get(g:, 'kanagawa_lineNr_bg', 0)
+let g:kanagawa_sign_column = get(g:, 'kanagawa_sign_column', 1)
+let g:kanagawa_invert_signs = get(g:, 'kanagawa_invert_signs', 0)
+let g:kanagawa_terminal_colors = get(g:, 'kanagawa_terminal_colors', 1)
+let g:kanagawa_indent_line = get(g:, 'kanagawa_indent_line', 1)
+
+" ── 调色板 ─────────────────────────────────────────────────────────────────
+" [gui, cterm]
+let s:p = {
+      \ 'bg':            ['#1F1F28', 235],
+      \ 'bg_alt':        ['#2A2A37', 236],
+      \ 'red':           ['#E82424', 160],
+      \ 'green':         ['#76946A', 101],
+      \ 'yellow':        ['#FF9E3B', 215],
+      \ 'blue':          ['#658594', 66],
+      \ 'purple':        ['#957FB8', 103],
+      \ 'cyan':          ['#9CABCA', 146],
+      \ 'fg':            ['#DCD7BA', 187],
+      \ 'bright_black':  ['#2A2A37', 236],
+      \ 'bright_red':    ['#FF5D62', 203],
+      \ 'bright_green':  ['#98BB6C', 107],
+      \ 'bright_yellow': ['#E6C384', 180],
+      \ 'bright_blue':   ['#7FB4CA', 110],
+      \ 'bright_purple': ['#D27E99', 174],
+      \ 'bright_cyan':   ['#A3D4D5', 152],
+      \ 'bright_white':  ['#DCD7BA', 187],
+      \ }
+
+function! s:color(name) abort
+  if a:name ==# 'NONE'
+    return ['NONE', 'NONE']
+  endif
+  return get(s:p, a:name, ['NONE', 'NONE'])
+endfunction
+
+function! s:attrs(attr) abort
+  if empty(a:attr)
+    return 'NONE'
+  endif
+  let l:out = []
+  for l:a in split(a:attr, ',')
+    if l:a ==# 'bold' && !g:kanagawa_bold
+      continue
+    elseif l:a ==# 'italic' && !g:kanagawa_italic
+      continue
+    elseif l:a ==# 'underline' && !g:kanagawa_underline
+      continue
+    elseif l:a ==# 'undercurl' && !g:kanagawa_undercurl
+      continue
+    endif
+    call add(l:out, l:a)
+  endfor
+  return empty(l:out) ? 'NONE' : join(l:out, ',')
+endfunction
+
+function! s:hl(group, fg, bg, ...) abort
+  let l:fg = s:color(a:fg)
+  let l:bg = s:color(a:bg)
+  let l:attr = s:attrs(a:0 >= 1 ? a:1 : '')
+  let l:cmd = printf('hi %s guifg=%s guibg=%s gui=%s ctermfg=%s ctermbg=%s cterm=%s term=%s',
+        \ a:group, l:fg[0], l:bg[0], l:attr, l:fg[1], l:bg[1], l:attr, l:attr)
+  if a:0 >= 2 && !empty(a:2)
+    let l:cmd .= ' guisp=' . s:color(a:2)[0]
+  endif
+  execute l:cmd
+endfunction
+
+let s:normal_bg = g:kanagawa_transparent ? 'NONE' : 'bg'
+let s:line_nr_bg = g:kanagawa_lineNr_bg ? 'bg_alt' : 'NONE'
+let s:sign_bg = g:kanagawa_sign_column ? 'bg_alt' : 'NONE'
+let s:sign_attr = g:kanagawa_invert_signs ? 'reverse' : ''
+let s:comment_attr = g:kanagawa_italic_comments ? 'italic' : ''
+
+" ── 基础语义色组 ────────────────────────────────────────────────────────────
+call s:hl('KanagawaRed',          'red',           'NONE')
+call s:hl('KanagawaRedBold',      'red',           'NONE', 'bold')
+call s:hl('KanagawaBrightRed',    'bright_red',    'NONE')
+call s:hl('KanagawaBrightRedBold','bright_red',    'NONE', 'bold')
+call s:hl('KanagawaGreen',        'green',         'NONE')
+call s:hl('KanagawaGreenBold',    'green',         'NONE', 'bold')
+call s:hl('KanagawaBrightGreen',  'bright_green',  'NONE')
+call s:hl('KanagawaBrightGreenBold','bright_green','NONE', 'bold')
+call s:hl('KanagawaYellow',       'yellow',        'NONE')
+call s:hl('KanagawaYellowBold',   'yellow',        'NONE', 'bold')
+call s:hl('KanagawaBrightYellow', 'bright_yellow', 'NONE')
+call s:hl('KanagawaBrightYellowBold','bright_yellow','NONE', 'bold')
+call s:hl('KanagawaBlue',         'blue',          'NONE')
+call s:hl('KanagawaBlueBold',     'blue',          'NONE', 'bold')
+call s:hl('KanagawaBrightBlue',   'bright_blue',   'NONE')
+call s:hl('KanagawaBrightBlueBold','bright_blue',  'NONE', 'bold')
+call s:hl('KanagawaPurple',       'purple',        'NONE')
+call s:hl('KanagawaPurpleBold',   'purple',        'NONE', 'bold')
+call s:hl('KanagawaBrightPurple', 'bright_purple', 'NONE')
+call s:hl('KanagawaBrightPurpleBold','bright_purple','NONE', 'bold')
+call s:hl('KanagawaCyan',         'cyan',          'NONE')
+call s:hl('KanagawaCyanBold',     'cyan',          'NONE', 'bold')
+call s:hl('KanagawaBrightCyan',   'bright_cyan',   'NONE')
+call s:hl('KanagawaBrightCyanBold','bright_cyan',  'NONE', 'bold')
+call s:hl('KanagawaBrightWhite',  'bright_white',  'NONE')
+
+" Sign 语义组（供 gitgutter / coc / ALE 等链接）
+call s:hl('KanagawaRedSign',      'red',           s:sign_bg, s:sign_attr)
+call s:hl('KanagawaGreenSign',    'bright_green',  s:sign_bg, s:sign_attr)
+call s:hl('KanagawaYellowSign',   'yellow',        s:sign_bg, s:sign_attr)
+call s:hl('KanagawaBlueSign',     'bright_blue',   s:sign_bg, s:sign_attr)
+call s:hl('KanagawaPurpleSign',   'purple',        s:sign_bg, s:sign_attr)
+call s:hl('KanagawaCyanSign',     'cyan',          s:sign_bg, s:sign_attr)
+call s:hl('KanagawaPinkSign',     'bright_purple', s:sign_bg, s:sign_attr)
+
+" ── 基础 UI ────────────────────────────────────────────────────────────────
+call s:hl('Normal',       'fg', s:normal_bg)
+call s:hl('EndOfBuffer',  g:kanagawa_transparent ? 'NONE' : 'bg', 'NONE')
+call s:hl('NonText',      'blue', 'NONE')
+call s:hl('SpecialKey',   'blue', 'NONE')
+call s:hl('Conceal',      'cyan', 'NONE', 'bold')
+call s:hl('Ignore',       'NONE', 'NONE')
+
+" ── 光标 / 行号 / 折叠 / 分隔 ──────────────────────────────────────────────
+call s:hl('Cursor',       'bg', 'fg')
+call s:hl('lCursor',      'bg', 'fg')
+call s:hl('CursorIM',     'bg', 'fg')
+call s:hl('CursorLine',   'NONE', 'bg_alt')
+call s:hl('CursorColumn', 'NONE', 'bg_alt')
+call s:hl('LineNr',       'blue', s:line_nr_bg)
+call s:hl('CursorLineNr', 'yellow', 'bg_alt', 'bold')
+call s:hl('SignColumn',   'cyan', s:sign_bg)
+call s:hl('FoldColumn',   'blue', 'bg_alt')
+call s:hl('Folded',       'cyan', 'bg_alt')
+call s:hl('ColorColumn',  'NONE', 'bg_alt')
+call s:hl('WinSeparator', 'blue', 'NONE')
+call s:hl('VertSplit',    'blue', 'NONE')
+
+" ── 选区 / 搜索 ────────────────────────────────────────────────────────────
+call s:hl('Visual',     'NONE', 'bg_alt')
+call s:hl('VisualNOS',  'NONE', 'bg_alt')
+call s:hl('Search',     'bg', 'bright_blue')
+call s:hl('IncSearch',  'bg', 'yellow')
+call s:hl('CurSearch',  'bg', 'yellow')
+call s:hl('MatchParen', 'yellow', 'bg_alt', 'bold')
+
+" ── 弹出菜单 / 标签栏 ──────────────────────────────────────────────────────
+call s:hl('Pmenu',       'fg', 'bg_alt')
+call s:hl('PmenuSel',    'bg', 'bright_blue', 'bold')
+call s:hl('PmenuSbar',   'NONE', 'bg_alt')
+call s:hl('PmenuThumb',  'NONE', 'blue')
+call s:hl('WildMenu',    'bg', 'bright_blue', 'bold')
+call s:hl('TabLine',     'cyan', 'bg')
+call s:hl('TabLineFill', 'NONE', 'bg')
+call s:hl('TabLineSel',  'fg', 'bg_alt', 'bold')
+
+" ── 状态栏 / 信息 ──────────────────────────────────────────────────────────
+call s:hl('StatusLine',   'fg', 'bg_alt')
+call s:hl('StatusLineNC', 'blue', 'bg_alt')
+call s:hl('ModeMsg',      'yellow', 'NONE', 'bold')
+call s:hl('MoreMsg',      'bright_green', 'NONE')
+call s:hl('Question',     'bright_green', 'NONE')
+call s:hl('ErrorMsg',     'red', 'NONE', 'bold')
+call s:hl('WarningMsg',   'yellow', 'NONE')
+call s:hl('Todo',         'bg', 'yellow', 'bold')
+call s:hl('Title',        'bright_blue', 'NONE', 'bold')
+call s:hl('Directory',    'bright_blue', 'NONE')
+
+" ── Diff / Git ─────────────────────────────────────────────────────────────
+call s:hl('DiffAdd',    'bright_green', 'bg_alt')
+call s:hl('DiffChange', 'bright_blue', 'bg_alt')
+call s:hl('DiffDelete', 'bright_red', 'bg_alt')
+call s:hl('DiffText',   'bg', 'yellow', 'bold')
+call s:hl('Added',      'bright_green', 'NONE')
+call s:hl('Changed',    'bright_blue', 'NONE')
+call s:hl('Removed',    'bright_red', 'NONE')
+
+" ── 语法 ───────────────────────────────────────────────────────────────────
+call s:hl('Comment', 'blue', 'NONE', s:comment_attr)
+
+hi! link Constant          KanagawaYellow
+hi! link String            KanagawaBrightGreen
+hi! link Character         KanagawaBrightGreen
+call s:hl('Number',        'bright_purple', 'NONE')
+call s:hl('Float',         'bright_purple', 'NONE')
+call s:hl('Boolean',       'yellow', 'NONE', 'bold')
+hi! link Identifier        KanagawaBrightYellow
+hi! link Function          KanagawaBrightBlue
+hi! link Statement         KanagawaPurpleBold
+hi! link Conditional       KanagawaPurpleBold
+hi! link Repeat            KanagawaPurpleBold
+hi! link Label             KanagawaPurpleBold
+call s:hl('Keyword',       'purple', 'NONE', 'italic')
+call s:hl('Operator',      'bright_yellow', 'NONE')
+hi! link Delimiter         KanagawaCyan
+hi! link PreProc           KanagawaBrightRed
+hi! link Include           KanagawaBrightRed
+hi! link Define            KanagawaBrightRed
+hi! link Macro             KanagawaBrightRed
+hi! link PreCondit         KanagawaBrightRed
+hi! link Type              KanagawaBrightCyan
+hi! link StorageClass      KanagawaBrightCyan
+hi! link Structure         KanagawaBrightCyan
+hi! link Typedef           KanagawaBrightCyan
+hi! link Special           KanagawaCyan
+hi! link SpecialChar       KanagawaCyan
+hi! link SpecialComment    KanagawaCyan
+hi! link Tag               KanagawaCyan
+hi! link Debug             KanagawaCyan
+call s:hl('Underlined',    'bright_blue', 'NONE', 'underline')
+hi! link Error             KanagawaRed
+hi! link Exception         KanagawaBrightRed
+
+" ── 拼写检查 ───────────────────────────────────────────────────────────────
+call s:hl('SpellBad',   'NONE', 'NONE', 'undercurl', 'red')
+call s:hl('SpellCap',   'NONE', 'NONE', 'undercurl', 'yellow')
+call s:hl('SpellLocal', 'NONE', 'NONE', 'undercurl', 'cyan')
+call s:hl('SpellRare',  'NONE', 'NONE', 'undercurl', 'bright_purple')
+
+" ── 插件 ───────────────────────────────────────────────────────────────────
+" gitgutter / signify
+hi! link GitGutterAdd          KanagawaGreenSign
+hi! link GitGutterChange       KanagawaBlueSign
+hi! link GitGutterDelete       KanagawaRedSign
+hi! link GitGutterChangeDelete KanagawaPinkSign
+hi! link SignifySignAdd        KanagawaGreenSign
+hi! link SignifySignChange     KanagawaBlueSign
+hi! link SignifySignDelete     KanagawaRedSign
+
+" gitcommit
+hi! link gitcommitSelectedFile   KanagawaBrightGreen
+hi! link gitcommitDiscardedFile  KanagawaBrightRed
+hi! link gitcommitUntrackedFile  KanagawaBrightYellow
+
+" coc.nvim
+hi! link CocErrorSign     KanagawaRedSign
+hi! link CocWarningSign   KanagawaYellowSign
+hi! link CocInfoSign      KanagawaBlueSign
+hi! link CocHintSign      KanagawaCyanSign
+hi! link CocErrorFloat    KanagawaRed
+hi! link CocWarningFloat  KanagawaYellow
+hi! link CocInfoFloat     KanagawaBrightBlue
+hi! link CocHintFloat     KanagawaCyan
+hi! link CocErrorVirtualText   KanagawaRed
+hi! link CocWarningVirtualText KanagawaYellow
+hi! link CocInfoVirtualText    KanagawaBlue
+hi! link CocHintVirtualText    KanagawaCyan
+hi! link CocCodeLens      KanagawaBlue
+hi! link CocInlayHint     KanagawaBlue
+call s:hl('CocSelectedText',  'bg', 'yellow')
+call s:hl('CocHighlightText', 'NONE', 'bg_alt')
+call s:hl('CocErrorHighlight',   'NONE', 'NONE', 'undercurl', 'red')
+call s:hl('CocWarningHighlight', 'NONE', 'NONE', 'undercurl', 'yellow')
+call s:hl('CocInfoHighlight',    'NONE', 'NONE', 'undercurl', 'bright_blue')
+call s:hl('CocHintHighlight',    'NONE', 'NONE', 'undercurl', 'cyan')
+
+" ALE
+hi! link ALEErrorSign   KanagawaRedSign
+hi! link ALEWarningSign KanagawaYellowSign
+hi! link ALEInfoSign    KanagawaBlueSign
+call s:hl('ALEError',   'NONE', 'NONE', 'undercurl', 'red')
+call s:hl('ALEWarning', 'NONE', 'NONE', 'undercurl', 'yellow')
+call s:hl('ALEInfo',    'NONE', 'NONE', 'undercurl', 'bright_blue')
+
+" fern
+hi! link FernRootText   KanagawaBrightBlue
+hi! link FernRootSymbol KanagawaBrightBlue
+hi! link FernBranchText KanagawaBlue
+
+" fzf
+call s:hl('fzf1', 'bg', 'bright_blue')
+call s:hl('fzf2', 'bg', 'yellow')
+call s:hl('fzf3', 'fg', 'bg_alt')
+
+" sneak / easymotion
+hi! link Sneak      Search
+hi! link SneakLabel Search
+hi! link EasyMotionTarget Search
+hi! link EasyMotionShade  Comment
+
+" startify
+hi! link StartifyBracket KanagawaCyan
+hi! link StartifyFile    KanagawaBrightWhite
+hi! link StartifyNumber  KanagawaBrightBlue
+hi! link StartifyPath    KanagawaBlue
+hi! link StartifySlash   KanagawaBlue
+hi! link StartifySection KanagawaYellow
+hi! link StartifySpecial KanagawaCyan
+hi! link StartifyHeader  KanagawaBrightYellow
+hi! link StartifyFooter  KanagawaCyan
+
+" netrw
+hi! link netrwDir      KanagawaCyan
+hi! link netrwClassify KanagawaCyan
+hi! link netrwLink     KanagawaBlue
+hi! link netrwSymLink  KanagawaBrightWhite
+hi! link netrwExe      KanagawaYellow
+hi! link netrwComment  KanagawaBlue
+hi! link netrwList     KanagawaBrightBlue
+hi! link netrwHelpCmd  KanagawaCyan
+hi! link netrwCmdSep   KanagawaCyan
+hi! link netrwVersion  KanagawaBrightGreen
+
+" ── 文件类型 / diff ────────────────────────────────────────────────────────
+hi! link diffAdded   KanagawaBrightGreen
+hi! link diffRemoved KanagawaBrightRed
+hi! link diffChanged KanagawaCyan
+hi! link diffFile    KanagawaYellow
+hi! link diffNewFile KanagawaBrightYellow
+hi! link diffLine    KanagawaBrightBlue
+
+hi! link htmlTag           KanagawaBrightBlue
+hi! link htmlEndTag        KanagawaBrightBlue
+hi! link htmlTagName       KanagawaCyanBold
+hi! link htmlArg           KanagawaCyan
+hi! link htmlScriptTag     KanagawaPurple
+hi! link htmlSpecialTagName KanagawaCyanBold
+hi! link htmlSpecialChar   KanagawaYellow
+call s:hl('htmlLink', 'fg', 'NONE', 'underline')
+call s:hl('htmlBold', 'fg', s:normal_bg, 'bold')
+call s:hl('htmlItalic', 'fg', s:normal_bg, 'italic')
+call s:hl('htmlUnderline', 'fg', s:normal_bg, 'underline')
+
+hi! link xmlTag        KanagawaBrightBlue
+hi! link xmlEndTag     KanagawaBrightBlue
+hi! link xmlTagName    KanagawaBrightBlue
+hi! link xmlEqual      KanagawaBrightBlue
+hi! link xmlAttrib     KanagawaCyan
+hi! link xmlEntity     KanagawaYellow
+hi! link xmlEntityPunct KanagawaYellow
+
+hi! link vimNotation   KanagawaYellow
+hi! link vimBracket    KanagawaYellow
+hi! link vimMapModKey  KanagawaYellow
+hi! link vimFuncSID    KanagawaCyan
+hi! link vimSetSep     KanagawaCyan
+hi! link vimSep        KanagawaCyan
+hi! link vimContinue   KanagawaCyan
+
+hi! link markdownHeadingDelimiter KanagawaBrightRed
+hi! link markdownRule             KanagawaBlue
+hi! link markdownLinkText         KanagawaBrightBlue
+hi! link markdownUrl              KanagawaCyan
+hi! link markdownCode             KanagawaBrightGreen
+hi! link markdownCodeBlock        KanagawaBrightGreen
+
+" ── IndentLine 默认值 ───────────────────────────────────────────────────────
+if g:kanagawa_indent_line
+  if !exists('g:indentLine_color_gui')
+    let g:indentLine_color_gui = s:p.bright_black[0]
+  endif
+  if !exists('g:indentLine_color_term')
+    let g:indentLine_color_term = s:p.bright_black[1]
+  endif
+endif
+
+" ── Neovim 内置终端 16 色 ──────────────────────────────────────────────────
+if has('nvim') && g:kanagawa_terminal_colors
+  let g:terminal_color_0  = s:p.bg[0]
+  let g:terminal_color_1  = s:p.red[0]
+  let g:terminal_color_2  = s:p.green[0]
+  let g:terminal_color_3  = s:p.yellow[0]
+  let g:terminal_color_4  = s:p.blue[0]
+  let g:terminal_color_5  = s:p.purple[0]
+  let g:terminal_color_6  = s:p.cyan[0]
+  let g:terminal_color_7  = s:p.fg[0]
+  let g:terminal_color_8  = s:p.bright_black[0]
+  let g:terminal_color_9  = s:p.bright_red[0]
+  let g:terminal_color_10 = s:p.bright_green[0]
+  let g:terminal_color_11 = s:p.bright_yellow[0]
+  let g:terminal_color_12 = s:p.bright_blue[0]
+  let g:terminal_color_13 = s:p.bright_purple[0]
+  let g:terminal_color_14 = s:p.bright_cyan[0]
+  let g:terminal_color_15 = s:p.bright_white[0]
+endif

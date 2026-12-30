@@ -1,0 +1,52 @@
+*kanagawa.txt*  Kanagawa colorscheme for Vim
+
+基于 Windows Terminal Kanagawa 16 色板的 Vim 配色方案。
+
+==============================================================================
+安装 ~
+==============================================================================
+
+使用 vim-plug：
+
+    Plug '<your-github-user>/vim-kanagawa'
+
+然后执行 `:PlugInstall`，并在 vimrc 中启用：
+
+    set termguicolors
+    colorscheme kanagawa
+
+==============================================================================
+选项 ~
+==============================================================================
+
+在 `colorscheme kanagawa` 之前设置：
+
+    g:kanagawa_bold             是否启用粗体，默认 1
+    g:kanagawa_italic           是否启用斜体，默认 1
+    g:kanagawa_underline        是否启用下划线，默认 1
+    g:kanagawa_undercurl        是否启用波浪线，默认 1
+    g:kanagawa_italic_comments  注释是否斜体，默认 1
+    g:kanagawa_transparent      Normal 背景透明，默认 0
+    g:kanagawa_lineNr_bg        LineNr 是否使用 #2A2A37 背景，默认 0
+    g:kanagawa_sign_column      SignColumn 是否使用 #2A2A37 背景，默认 1
+    g:kanagawa_invert_signs     sign 是否反色，默认 0
+    g:kanagawa_terminal_colors  Neovim 终端使用 WT 16 色，默认 1
+    g:kanagawa_indent_line      设置 indentLine 默认颜色，默认 1
+
+示例： >
+    let g:kanagawa_transparent = 1
+    colorscheme kanagawa
+<
+
+==============================================================================
+Airline ~
+==============================================================================
+
+`autoload/airline/themes/kanagawa.vim` 会被 vim-airline 自动匹配加载。
+它动态读取当前 colorscheme 的高亮组，修改高亮后执行：
+
+    :AirlineTheme kanagawa
+
+即可刷新。
+
+vim:tw=78:ts=8:ft=help:norl:
