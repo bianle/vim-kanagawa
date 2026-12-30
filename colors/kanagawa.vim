@@ -96,6 +96,8 @@ function! s:hl(group, fg, bg, ...) abort
 endfunction
 
 let s:normal_bg = g:kanagawa_transparent ? 'NONE' : 'bg'
+let s:tab_bg = g:kanagawa_transparent ? 'NONE' : 'bg'
+let s:fold_bg = g:kanagawa_transparent ? 'NONE' : 'bg_alt'
 let s:line_nr_bg = g:kanagawa_lineNr_bg ? 'bg_alt' : 'NONE'
 let s:sign_attr = g:kanagawa_invert_signs ? 'reverse' : ''
 let s:comment_attr = g:kanagawa_italic_comments ? 'italic' : ''
@@ -140,11 +142,17 @@ call s:hl('KanagawaPinkSign',     'bright_purple', 'NONE', s:sign_attr)
 
 " ── 基础 UI ────────────────────────────────────────────────────────────────
 call s:hl('Normal',       'fg', s:normal_bg)
+call s:hl('NormalNC',     'fg', s:normal_bg)
+hi! link NormalSB Normal
+hi! link SignColumnSB SignColumn
 call s:hl('EndOfBuffer',  g:kanagawa_transparent ? 'NONE' : 'bg', 'NONE')
 call s:hl('NonText',      'blue', 'NONE')
 call s:hl('SpecialKey',   'blue', 'NONE')
+call s:hl('Whitespace',   'blue', 'NONE')
 call s:hl('Conceal',      'cyan', 'NONE', 'bold')
 call s:hl('Ignore',       'NONE', 'NONE')
+call s:hl('Bold',         'NONE', 'NONE', 'bold')
+call s:hl('Italic',       'NONE', 'NONE', 'italic')
 
 " ── 光标 / 行号 / 折叠 / 分隔 ──────────────────────────────────────────────
 call s:hl('Cursor',       'bg', 'fg')
@@ -158,12 +166,13 @@ call s:hl('LineNrBelow',  'blue', s:line_nr_bg)
 call s:hl('CursorLineNr', 'yellow', 'bg_alt', 'bold')
 call s:hl('SignColumn',   'blue', 'NONE')
 hi! link CursorLineSign SignColumn
-call s:hl('FoldColumn',   'blue', 'bg_alt')
-call s:hl('CursorLineFold', 'blue', 'bg_alt')
+call s:hl('FoldColumn',   'blue', s:fold_bg)
+hi! link CursorLineFold FoldColumn
 call s:hl('Folded',       'cyan', 'bg_alt')
 call s:hl('ColorColumn',  'NONE', 'bg_alt')
 call s:hl('WinSeparator', 'blue', 'NONE')
 call s:hl('VertSplit',    'blue', 'NONE')
+call s:hl('VertSplitNC',  'bg_alt', 'NONE')
 
 " ── 选区 / 搜索 ────────────────────────────────────────────────────────────
 call s:hl('Visual',     'NONE', 'bg_alt')
@@ -171,6 +180,7 @@ call s:hl('VisualNOS',  'NONE', 'bg_alt')
 call s:hl('Search',     'bg', 'bright_blue')
 call s:hl('IncSearch',  'bg', 'yellow')
 call s:hl('CurSearch',  'bg', 'yellow')
+call s:hl('Substitute', 'bg', 'bright_red', 'bold')
 call s:hl('MatchParen', 'yellow', 'bg_alt', 'bold')
 
 " ── 弹出菜单 / 标签栏 ──────────────────────────────────────────────────────
@@ -187,21 +197,30 @@ call s:hl('PmenuShadow', 'NONE', 'bg')
 call s:hl('PmenuSbar',   'NONE', 'bg_alt')
 call s:hl('PmenuThumb',  'NONE', 'blue')
 call s:hl('WildMenu',    'bg', 'bright_blue', 'bold')
-call s:hl('TabLine',     'cyan', 'bg')
-call s:hl('TabLineFill', 'NONE', 'bg')
+call s:hl('TabLine',     'cyan', s:tab_bg)
+call s:hl('TabLineFill', 'NONE', s:tab_bg)
 call s:hl('TabLineSel',  'fg', 'bg_alt', 'bold')
-call s:hl('TabPanel',     'cyan', 'bg')
-call s:hl('TabPanelFill', 'NONE', 'bg')
+call s:hl('TabPanel',     'cyan', s:tab_bg)
+call s:hl('TabPanelFill', 'NONE', s:tab_bg)
 call s:hl('TabPanelSel',  'fg', 'bg_alt', 'bold')
 
-" ── 浮动窗口 / 消息区 ──────────────────────────────────────────────────────
+" ── 浮动窗口 / 弹窗 / 消息区 ────────────────────────────────────────────────
 call s:hl('NormalFloat',  'fg', 'bg_alt')
 call s:hl('FloatBorder',  'blue', 'bg_alt')
 call s:hl('FloatTitle',   'yellow', 'bg_alt', 'bold')
 call s:hl('FloatFooter',  'cyan', 'bg_alt', 'italic')
+call s:hl('FloatShadow',  'NONE', 'bg')
+call s:hl('FloatShadowThrough', 'NONE', 'bg')
 hi! link MessageWindow NormalFloat
+call s:hl('Popup',        'fg', 'bg_alt')
+hi! link PopupBorder      PmenuBorder
+call s:hl('PopupTitle',   'yellow', 'bg_alt', 'bold')
+hi! link PopupNotification WarningMsg
+hi! link PopupSelected    PmenuSel
+call s:hl('ToolbarLine',   'NONE', 'bg_alt')
+call s:hl('ToolbarButton', 'fg', 'NONE')
 call s:hl('MsgArea',      'fg', s:normal_bg)
-call s:hl('MsgSeparator', 'blue', 'bg')
+call s:hl('MsgSeparator', 'blue', s:tab_bg)
 call s:hl('QuickFixLine', 'NONE', 'bg_alt', 'bold')
 call s:hl('ComplMatchIns','fg', 'NONE', 'bold')
 call s:hl('PreInsert',    'NONE', 'bg_alt')
@@ -223,6 +242,12 @@ call s:hl('WarningMsg',   'yellow', 'NONE')
 call s:hl('Todo',         'bg', 'yellow', 'bold')
 call s:hl('Title',        'bright_blue', 'NONE', 'bold')
 call s:hl('Directory',    'bright_blue', 'NONE')
+hi! link qfFileName       KanagawaBrightBlue
+hi! link qfLineNr         KanagawaYellow
+hi! link helpExample      Comment
+hi! link healthError      Error
+hi! link healthWarning    WarningMsg
+hi! link healthSuccess    MoreMsg
 
 " ── Diff / Git ─────────────────────────────────────────────────────────────
 call s:hl('DiffAdd',    'bright_green', 'bg_alt')
@@ -378,8 +403,41 @@ call s:hl('fzf3', 'fg', 'bg_alt')
 " sneak / easymotion
 hi! link Sneak      Search
 hi! link SneakLabel Search
+hi! link SneakScope Visual
 hi! link EasyMotionTarget Search
 hi! link EasyMotionShade  Comment
+
+" vim-which-key
+hi! link WhichKey          KanagawaCyan
+hi! link WhichKeyGroup     KanagawaBrightBlue
+hi! link WhichKeyDesc      KanagawaBrightYellow
+hi! link WhichKeySeperator Comment
+hi! link WhichKeySeparator Comment
+hi! link WhichKeyFloating  Pmenu
+
+" vista.vim
+hi! link VistaFloat        Pmenu
+hi! link VistaBracket      KanagawaBrightBlue
+hi! link VistaChildrenNr   KanagawaBrightPurple
+hi! link VistaScope        KanagawaBrightBlue
+hi! link VistaTag          KanagawaPurpleBold
+hi! link VistaKind         KanagawaBrightCyan
+hi! link VistaPrefix       KanagawaBrightGreen
+hi! link VistaLineNr       LineNr
+hi! link VistaColon        KanagawaCyan
+hi! link VistaIcon         KanagawaBrightCyan
+hi! link VistaParenthesis  KanagawaBrightYellow
+hi! link VistaArgs         Comment
+
+" Vim 9 LSP diagnostics
+hi! link LspDiagSignErrorText      KanagawaRedBold
+hi! link LspDiagSignWarningText    KanagawaYellowBold
+hi! link LspDiagSignInfoText       KanagawaBrightGreenBold
+hi! link LspDiagSignHintText       KanagawaBrightBlueBold
+hi! link LspDiagVirtualTextError   KanagawaRedBold
+hi! link LspDiagVirtualTextWarning KanagawaYellowBold
+hi! link LspDiagVirtualTextInfo    KanagawaBrightGreenBold
+hi! link LspDiagVirtualTextHint    KanagawaBrightBlueBold
 
 " startify
 hi! link StartifyBracket KanagawaCyan
@@ -554,7 +612,18 @@ if g:kanagawa_indent_line
   endif
 endif
 
-" ── Neovim 内置终端 16 色 ──────────────────────────────────────────────────
+" ── 内置终端 16 色 ─────────────────────────────────────────────────────────
+if g:kanagawa_terminal_colors
+  " Vim 内置 :terminal
+  let g:terminal_ansi_colors = [
+        \ s:p.bg[0],            s:p.red[0],           s:p.green[0],
+        \ s:p.yellow[0],        s:p.blue[0],          s:p.purple[0],
+        \ s:p.cyan[0],          s:p.fg[0],            s:p.bright_black[0],
+        \ s:p.bright_red[0],    s:p.bright_green[0],  s:p.bright_yellow[0],
+        \ s:p.bright_blue[0],   s:p.bright_purple[0], s:p.bright_cyan[0],
+        \ s:p.bright_white[0],
+        \ ]
+endif
 if has('nvim') && g:kanagawa_terminal_colors
   let g:terminal_color_0  = s:p.bg[0]
   let g:terminal_color_1  = s:p.red[0]
