@@ -28,7 +28,6 @@
     g:kanagawa_italic_comments  注释是否斜体，默认 1
     g:kanagawa_transparent      Normal 背景透明，默认 0
     g:kanagawa_lineNr_bg        LineNr 是否使用 #2A2A37 背景，默认 0
-    g:kanagawa_sign_column      SignColumn 是否使用 #2A2A37 背景，默认 0
     g:kanagawa_invert_signs     sign 是否反色，默认 0
     g:kanagawa_terminal_colors  Neovim 终端使用 WT 16 色，默认 1
     g:kanagawa_indent_line      设置 indentLine 默认颜色，默认 1

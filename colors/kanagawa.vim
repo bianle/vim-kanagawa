@@ -30,7 +30,6 @@ let g:kanagawa_undercurl = get(g:, 'kanagawa_undercurl', 1)
 let g:kanagawa_italic_comments = get(g:, 'kanagawa_italic_comments', 1)
 let g:kanagawa_transparent = get(g:, 'kanagawa_transparent', 0)
 let g:kanagawa_lineNr_bg = get(g:, 'kanagawa_lineNr_bg', 0)
-let g:kanagawa_sign_column = get(g:, 'kanagawa_sign_column', 0)
 let g:kanagawa_invert_signs = get(g:, 'kanagawa_invert_signs', 0)
 let g:kanagawa_terminal_colors = get(g:, 'kanagawa_terminal_colors', 1)
 let g:kanagawa_indent_line = get(g:, 'kanagawa_indent_line', 1)
@@ -98,7 +97,6 @@ endfunction
 
 let s:normal_bg = g:kanagawa_transparent ? 'NONE' : 'bg'
 let s:line_nr_bg = g:kanagawa_lineNr_bg ? 'bg_alt' : 'NONE'
-let s:sign_bg = g:kanagawa_sign_column ? 'bg_alt' : 'NONE'
 let s:sign_attr = g:kanagawa_invert_signs ? 'reverse' : ''
 let s:comment_attr = g:kanagawa_italic_comments ? 'italic' : ''
 
@@ -132,13 +130,13 @@ call s:hl('KanagawaBlack',        'bg',           'NONE')
 call s:hl('KanagawaBrightBlack',  'bg_alt',       'NONE')
 
 " Sign 语义组（供 gitgutter / coc / ALE 等链接）
-call s:hl('KanagawaRedSign',      'red',           s:sign_bg, s:sign_attr)
-call s:hl('KanagawaGreenSign',    'bright_green',  s:sign_bg, s:sign_attr)
-call s:hl('KanagawaYellowSign',   'yellow',        s:sign_bg, s:sign_attr)
-call s:hl('KanagawaBlueSign',     'bright_blue',   s:sign_bg, s:sign_attr)
-call s:hl('KanagawaPurpleSign',   'purple',        s:sign_bg, s:sign_attr)
-call s:hl('KanagawaCyanSign',     'cyan',          s:sign_bg, s:sign_attr)
-call s:hl('KanagawaPinkSign',     'bright_purple', s:sign_bg, s:sign_attr)
+call s:hl('KanagawaRedSign',      'red',           'NONE', s:sign_attr)
+call s:hl('KanagawaGreenSign',    'bright_green',  'NONE', s:sign_attr)
+call s:hl('KanagawaYellowSign',   'yellow',        'NONE', s:sign_attr)
+call s:hl('KanagawaBlueSign',     'bright_blue',   'NONE', s:sign_attr)
+call s:hl('KanagawaPurpleSign',   'purple',        'NONE', s:sign_attr)
+call s:hl('KanagawaCyanSign',     'cyan',          'NONE', s:sign_attr)
+call s:hl('KanagawaPinkSign',     'bright_purple', 'NONE', s:sign_attr)
 
 " ── 基础 UI ────────────────────────────────────────────────────────────────
 call s:hl('Normal',       'fg', s:normal_bg)
@@ -158,7 +156,7 @@ call s:hl('LineNr',       'blue', s:line_nr_bg)
 call s:hl('LineNrAbove',  'blue', s:line_nr_bg)
 call s:hl('LineNrBelow',  'blue', s:line_nr_bg)
 call s:hl('CursorLineNr', 'yellow', 'bg_alt', 'bold')
-call s:hl('SignColumn',   'blue', s:sign_bg)
+call s:hl('SignColumn',   'blue', 'NONE')
 hi! link CursorLineSign SignColumn
 call s:hl('FoldColumn',   'blue', 'bg_alt')
 call s:hl('CursorLineFold', 'blue', 'bg_alt')
